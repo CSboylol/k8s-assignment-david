@@ -1,0 +1,44 @@
+kubectl version --client
+kubectl get nodes
+kubectl get ns
+
+kubectl run nginx-pod-david --image=nginx:alpine --restart=Never
+kubectl get pod nginx-pod-david
+
+kubectl run messaging --image=redis:alpine --labels="tier=msg" --restart=Never
+kubectl get pod messaging --show-labels
+
+kubectl create namespace apx-x998-david
+kubectl get ns apx-x998-david
+
+kubectl get nodes -o json > /tmp/nodes-david
+ls -l /tmp/nodes-david
+cat /tmp/nodes-david | head
+
+kubectl expose pod messaging --name=messaging-service --port=6379 --target-port=6379 --type=ClusterIP
+kubectl get svc messaging-service -o yaml
+kubectl describe svc messaging-service
+kubectl get endpoints messaging-service
+
+kubectl delete svc messaging-service
+kubectl apply -f messaging-service.yaml
+kubectl get svc messaging-service
+kubectl describe svc messaging-service
+kubectl get endpoints messaging-service
+
+kubectl create deployment hr-web-app --image=kodekloud/webapp-color --replicas=2
+kubectl get deployment hr-web-app
+kubectl get pods -l app=hr-web-app
+
+sudo nano /etc/kubernetes/manifests/static-busybox.yaml
+kubectl get pod -A | grep static-busybox
+kubectl get pods -A | grep busybox
+
+kubectl create namespace finance-david
+kubectl run temp-bus --image=redis:alpine --restart=Never -n finance-david
+kubectl get pod -n finance-david
+kubectl get pod temp-bus -n finance-david
+
+kubectl apply -f pv-analytics.yaml
+kubectl get pv pv-analytics
+kubectl describe pv pv-analytics
