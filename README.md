@@ -46,7 +46,7 @@ This repository contains my solutions for the Kubernetes assignment.
 ## Repository Files
 
 - `README.md`
-- `commands-yourname.txt`
+- `commands-david.txt`
 - `manifests/messaging-service.yaml`
 - `manifests/pv-analytics.yaml`
 - `manifests/static-busybox.yaml`
